@@ -1,18 +1,433 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StakeThat</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-cce7423e.js"></script>
-    <link rel="stylesheet" href="/assets/index-859d9072.css">
-  </head>
-  <body>
-    <div id="root"></div>
-    
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited — VIBECODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #4A8FFF;
+      --blue-bright: #60AAFF;
+      --blue-glow: rgba(74, 143, 255, 0.35);
+      --bg: #050510;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --text-dim: rgba(255, 255, 255, 0.5);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle radial glow behind content */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(74, 143, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Thin decorative arc */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(74, 143, 255, 0.1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Logo / brand */
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      animation: fadeDown 0.8s ease-out;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .brand-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+    /* Hero headline */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      animation: fadeUp 0.8s ease-out 0.15s both;
+    }
+
+    .hero-name {
+      font-size: 2.75rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-invite {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--blue-bright);
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    /* Sub-headline */
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      animation: fadeUp 0.8s ease-out 0.3s both;
+    }
+
+    .subtitle strong {
+      color: var(--blue-bright);
+      font-weight: 700;
+    }
+
+    /* Date card */
+    .date-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      animation: fadeUp 0.8s ease-out 0.45s both;
+    }
+
+    .date-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .date-text {
+      text-align: left;
+    }
+
+    .date-text .day {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .date-text .when {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .date-text .when span {
+      color: var(--blue-bright);
+    }
+
+    /* RSVP button */
+    .rsvp-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1rem 3rem;
+      background: transparent;
+      color: var(--blue-bright);
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      animation: fadeUp 0.8s ease-out 0.6s both;
+    }
+
+    .rsvp-btn::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 12px;
+      background: transparent;
+      box-shadow: 0 0 20px var(--blue-glow), inset 0 0 20px rgba(74, 143, 255, 0.05);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .rsvp-btn:hover {
+      background: rgba(74, 143, 255, 0.1);
+      border-color: var(--blue-bright);
+      transform: translateY(-2px);
+    }
+
+    .rsvp-btn:hover::before {
+      opacity: 1;
+    }
+
+    .rsvp-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Confirmation */
+    .confirmation {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--blue-bright);
+      display: none;
+      animation: fadeUp 0.5s ease-out;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s ease-out 0.75s both;
+    }
+
+    footer .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    footer .name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-bright);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 16, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: rgba(20, 20, 40, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 260px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 60px rgba(74, 143, 255, 0.08);
+      animation: modalIn 0.3s ease-out;
+    }
+
+    .modal-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .modal button {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal button:hover {
+      background: rgba(74, 143, 255, 0.1);
+      border-color: var(--blue);
+      color: var(--blue-bright);
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 2rem 1.25rem; }
+      .hero-name { font-size: 2rem; }
+      .hero-invite { font-size: 1.65rem; }
+      .date-card { padding: 1rem 1.25rem; }
+      body::after { width: 300px; height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Brand -->
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4L8 20l12 16 12-16L20 4z" stroke="#4A8FFF" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M20 8L12 20l8 12 8-12L20 8z" stroke="#4A8FFF" stroke-width="2" fill="none"/>
+      </svg>
+      <p class="brand-name">VIBE<span>CODE</span></p>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1 class="hero-name">Coach Z,</h1>
+      <p class="hero-invite">You're Invited</p>
+    </div>
+
+    <!-- Subtitle -->
+    <p class="subtitle">Come check out <strong>the app</strong> with us</p>
+
+    <!-- Date card -->
+    <div class="date-card">
+      <svg class="date-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="6" width="30" height="26" rx="4" stroke="#4A8FFF" stroke-width="1.5" fill="none"/>
+        <line x1="3" y1="14" x2="33" y2="14" stroke="#4A8FFF" stroke-width="1.5"/>
+        <line x1="11" y1="3" x2="11" y2="9" stroke="#4A8FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="25" y1="3" x2="25" y2="9" stroke="#4A8FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="8" y="18" width="4" height="4" rx="1" fill="#4A8FFF" opacity="0.3"/>
+        <rect x="16" y="18" width="4" height="4" rx="1" fill="#4A8FFF" opacity="0.3"/>
+        <rect x="24" y="18" width="4" height="4" rx="1" fill="#4A8FFF"/>
+        <rect x="8" y="24" width="4" height="4" rx="1" fill="#4A8FFF" opacity="0.3"/>
+      </svg>
+      <div class="date-text">
+        <p class="day">Thursday</p>
+        <p class="when"><span>May 28</span> at 3:00 PM</p>
+      </div>
+    </div>
+
+    <!-- RSVP -->
+    <button class="rsvp-btn" id="rsvpBtn">RSVP</button>
+    <p class="confirmation" id="confirmation">Thanks for responding — see you there!</p>
+  </main>
+
+  <footer>
+    <p class="label">Presented by</p>
+    <p class="name">Isla Addcox</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <p class="modal-title">Will you be there?</p>
+      <button data-response="yes">Yes</button>
+      <button data-response="no">No</button>
+      <button data-response="maybe">Maybe</button>
+    </div>
+  </div>
+
+  <script>
+    const rsvpBtn = document.getElementById('rsvpBtn');
+    const modal = document.getElementById('modalOverlay');
+    const confirmation = document.getElementById('confirmation');
+
+    rsvpBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    document.querySelectorAll('.modal button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modal.classList.remove('active');
+        rsvpBtn.style.display = 'none';
+        confirmation.style.display = 'block';
+      });
+    });
+  </script>
+</body>
 </html>
