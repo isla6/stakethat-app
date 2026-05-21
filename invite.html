@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    main {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    .headline {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 1.125rem;
+      color: #333333;
+    }
+
+    .details span {
+      font-weight: 600;
+    }
+
+    .rsvp-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.875rem 2.5rem;
+      background: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .rsvp-btn:hover {
+      background: #333333;
+    }
+
+    .confirmation {
+      font-size: 1.125rem;
+      color: #333333;
+      display: none;
+    }
+
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.875rem;
+      color: #999999;
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 240px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .modal button {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111111;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal button:hover {
+      background: #f5f5f5;
+      border-color: #cccccc;
+    }
+
+    @media (max-width: 480px) {
+      .headline {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="headline">You're invited to come see the app we built for you on Thursday, May 28 at 3:15.</h1>
+
+    <div class="details">
+      <p><span>Date:</span> Thursday, May 28</p>
+      <p><span>Time:</span> 3:15</p>
+    </div>
+
+    <button class="rsvp-btn" id="rsvpBtn">RSVP</button>
+    <p class="confirmation" id="confirmation">Thanks for responding</p>
+  </main>
+
+  <footer>
+    <p>See you on May 28.</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button data-response="yes">Yes</button>
+      <button data-response="no">No</button>
+      <button data-response="maybe">Maybe</button>
+    </div>
+  </div>
+
+  <script>
+    const rsvpBtn = document.getElementById('rsvpBtn');
+    const modal = document.getElementById('modalOverlay');
+    const confirmation = document.getElementById('confirmation');
+
+    rsvpBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    document.querySelectorAll('.modal button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modal.classList.remove('active');
+        rsvpBtn.style.display = 'none';
+        confirmation.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
